@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Nos Bijoux - SF Jewelry Brand</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Roboto&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      background-color: #fff8ec;
+      color: #2b2b2b;
+    }
+
+    header {
+      background-color: #1e1e1e;
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      letter-spacing: 1px;
+    }
+
+    .back {
+      display: inline-block;
+      margin-top: 15px;
+      text-decoration: none;
+      color: #d4af37;
+      font-weight: bold;
+      font-size: 16px;
+      transition: color 0.3s;
+    }
+
+    .back:hover {
+      color: #b08c2c;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .bijou {
+      background-color: white;
+      border-radius: 20px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      text-align: center;
+      padding-bottom: 20px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .bijou:hover {
+      transform: scale(1.03);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    .bijou img {
+      width: 300px;
+      height: 300px;
+      object-fit: cover;
+      display: block;
+      margin: 0 auto;
+      border-bottom: 1px solid #f0e6d2;
+      border-radius: 10px;
+    }
+
+    .bijou h3 {
+      margin: 15px 0 5px;
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: #1e1e1e;
+    }
+
+    .bijou p {
+      margin: 0;
+      color: #b08c2c;
+      font-size: 18px;
+    }
+
+    .bijou .btns {
+      margin-top: 12px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .bijou button,
+    .bijou a {
+      padding: 8px 14px;
+      background-color: #d4af37;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      color: #1e1e1e;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.3s ease;
+    }
+
+    .bijou button:hover,
+    .bijou a:hover {
+      background-color: #b08c2c;
+    }
+
+    footer {
+      background-color: #1e1e1e;
+      color: #ccc;
+      text-align: center;
+      padding: 20px;
+      margin-top: 60px;
+    }
+
+   #panier {
+  position: fixed;
+  bottom: 10px; /* descend un peu le panier */
+  left: 10px;
+  right: 10px;
+  background-color: #fff;
+  border-top: 2px solid #d4af37;
+  padding: 20px;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+  font-size: 16px;
+  z-index: 999;
+  border-radius: 12px;
+}
+.container {
+  padding-bottom: 120px; /* pour éviter que les boutons soient sous le panier */
+}
+
+
+    #panier h2 {
+      margin-top: 0;
+    }
+
+    #panier-items {
+      margin: 10px 0;
+    }
+
+    .panier-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+    }
+
+    .panier-item span {
+      flex: 1;
+    }
+
+    .remove {
+      color: red;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    #commander-btn {
+      margin-top: 10px;
+      padding: 10px 20px;
+      font-size: 16px;
+      font-weight: bold;
+      background-color: #d4af37;
+      color: #1e1e1e;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Nos Bijoux</h1>
+    <a href="index.html" class="back">← Retour à l'accueil</a>
+  </header>
+
+  <div class="container">
+    <div class="grid">
+      <div class="bijou">
+        <img src="bijou1.jpg" alt="Collier tendance">
+        <h3>Collier tendance</h3>
+        <p>a partir de 5€</p>
+        <div class="btns">
+          <button onclick="ajouterAuPanier('Collier tendance', 5.00)">Ajouter au panier</button>
+          <a href="details-bijou1.html">Voir détails</a>
+        </div>
+      </div>
+
+      <div class="bijou">
+        <img src="bijou2.jpg" alt="Bracelet et collier en perle">
+        <h3>Bracelet et collier en perle</h3>
+        <p>2€</p>
+        <div class="btns">
+          <button onclick="ajouterAuPanier('Bracelet et collier en perle', 2.00)">Ajouter au panier</button>
+          <a href="details-bijou2.html">Voir détails</a>
+        </div>
+      </div>
+
+      <div class="bijou">
+        <img src="bijou3.jpg" alt="Boucles d'oreille en Perle">
+        <h3>Boucles d'oreille en Perle</h3>
+        <p>6.50€</p>
+        <div class="btns">
+          <button onclick="ajouterAuPanier('Boucles d\'oreille en Perle', 6.50)">Ajouter au panier</button>
+          <a href="details-bijou3.html">Voir détails</a>
+        </div>
+      </div>
+
+      <div class="bijou">
+        <img src="bijou4.jpg" alt="Bague">
+        <h3>Bague</h3>
+        <p>4.50€</p>
+        <div class="btns">
+          <button onclick="ajouterAuPanier('Bague', 4.50)">Ajouter au panier</button>
+          <a href="details-bijou4.html">Voir détails</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
+
+  <div id="panier">
+    <h2>Panier</h2>
+    <div id="panier-items"></div>
+    <div id="cart-total">Total : 0.00€</div>
+    <button id="commander-btn">Commander</button>
+  </div>
+
+  <footer>
+    © 2025 SF Jewelry Brand - Tous droits réservés
+  </footer>
+
+  <script>
+    let cart = JSON.parse(localStorage.getItem('panier')) || [];
+
+    function renderCart() {
+      const panierItems = document.getElementById('panier-items');
+      const totalElem = document.getElementById('cart-total');
+      panierItems.innerHTML = '';
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        const line = document.createElement('div');
+        line.className = 'panier-item';
+        line.innerHTML = `
+          <span>${item.nom} x${item.quantite}</span>
+          <span>${(item.prix * item.quantite).toFixed(2)}€</span>
+          <span class="remove" onclick="supprimerItem(${index})">✕</span>
+        `;
+        panierItems.appendChild(line);
+        total += item.prix * item.quantite;
+      });
+
+      totalElem.textContent = 'Total : ' + total.toFixed(2) + '€';
+      localStorage.setItem('panier', JSON.stringify(cart));
+    }
+
+    function ajouterAuPanier(nom, prix) {
+      const existing = cart.find(item => item.nom === nom);
+      if (existing) {
+        existing.quantite++;
+      } else {
+        cart.push({ nom, prix, quantite: 1 });
+      }
+      renderCart();
+    }
+
+    function supprimerItem(index) {
+      cart.splice(index, 1);
+      renderCart();
+    }
+
+    document.getElementById("commander-btn").addEventListener("click", () => {
+      if (cart.length === 0) {
+        alert("Votre panier est vide.");
+        return;
+      }
+
+      let message = "Bonjour,%0D%0A%0D%0AVoici ma commande :%0D%0A";
+      let total = 0;
+
+      cart.forEach(item => {
+        message += `- ${item.nom} x${item.quantite} = ${(item.prix * item.quantite).toFixed(2)}€%0D%0A`;
+        total += item.prix * item.quantite;
+      });
+
+      message += `%0D%0ATotal : ${total.toFixed(2)}€%0D%0A%0D%0AMerci !`;
+
+      const mailto = `mailto:sfjewelry@gmail.com?subject=Commande SF Jewelry&body=${message}`;
+      window.location.href = mailto;
+    });
+
+    renderCart();
+  </script>
+
+</body>
+</html>

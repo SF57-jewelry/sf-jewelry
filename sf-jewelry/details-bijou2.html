@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Détails – Bijou en perles</title>
+  <style>
+    body { background: #fff8ec; font-family: 'Segoe UI', sans-serif; margin: 0; text-align: center; }
+    header, footer { background: #1a1a1a; color: #fff; padding: 20px; }
+    .container { max-width: 900px; margin: auto; padding: 20px; background: #ffffff; border-radius: 12px; box-shadow: 0 0 15px rgba(0,0,0,0.1); border: 1px solid #c3a267; }
+    .back { text-decoration: none; color: #c3a267; font-weight: bold; display: inline-block; margin-bottom: 15px; }
+    h2 { font-size: 26px; color: #b08c2c; margin: 10px 0; }
+    .badge { background: #c3a267; color: white; display: inline-block; padding: 5px 15px; border-radius: 25px; font-size: 14px; margin-bottom: 10px; }
+    .description { margin-top: 10px; color: #333; font-size: 16px; line-height: 1.6; }
+    .options { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 30px 0; }
+    .option-item { border: 2px solid #c3a267; border-radius: 12px; padding: 10px 20px; cursor: pointer; display: flex; align-items: center; gap: 10px; background: #fff; transition: transform 0.2s ease; }
+    .option-item:hover { transform: scale(1.05); }
+    .color-box { width: 20px; height: 20px; border-radius: 4px; border: 1px solid #555; }
+    .selected { box-shadow: 0 0 0 4px #c3a267aa; }
+    .zone { position: relative; width: 400px; margin: 30px auto 20px auto; }
+    .zone img { width: 100%; border: 2px solid #c3a267; border-radius: 12px; }
+    .price { font-size: 22px; color: #b08c2c; font-weight: bold; margin: 15px 0; }
+    .btn { background: #c3a267; color: white; padding: 15px 30px; border: none; border-radius: 30px; font-size: 18px; cursor: pointer; transition: background 0.3s ease; }
+    .btn:hover { background: #a5864e; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SF Jewelry Brand</h1>
+    <p>Collier/Bracelet en perles personnalisé</p>
+  </header>
+  <div class="container">
+    <a href="bijoux.html" class="back">&larr; Retour aux bijoux</a>
+    <span class="badge">🌸 Nouveauté – Perles fleuries 🌸</span>
+    <h2>🌼 Bijou en perles personnalisé – Choisissez vos couleurs ! 🌼</h2>
+
+    <p class="description">
+      Crée ton collier ou bracelet unique en sélectionnant jusqu’à 4 couleurs de perles inspirées de fleurs. Chaque couleur ajoute une touche de fraîcheur à ton bijou !
+    </p>
+
+    <div class="zone">
+      <img src="bracelet-fleur.jpg" alt="Bijou en perles">
+    </div>
+
+    <div class="options" id="colorOptions">
+      <div class="option-item" onclick="toggleColor(this, 'Rose pastel')">
+        <div class="color-box" style="background-color: #f7cdd3;"></div> Rose pastel
+      </div>
+      <div class="option-item" onclick="toggleColor(this, 'Vert menthe')">
+        <div class="color-box" style="background-color: #bfffc7;"></div> Vert menthe
+      </div>
+      <div class="option-item" onclick="toggleColor(this, 'Lavande')">
+        <div class="color-box" style="background-color: #d4c2fc;"></div> Lavande
+      </div>
+      <div class="option-item" onclick="toggleColor(this, 'Jaune clair')">
+        <div class="color-box" style="background-color: #fff7b1;"></div> Jaune clair
+      </div>
+      <div class="option-item" onclick="toggleColor(this, 'Blanc nacré')">
+        <div class="color-box" style="background-color: #fefefe;"></div> Blanc nacré
+      </div>
+    </div>
+
+    <div class="price" id="total">Total : 2,00 €</div>
+    <button class="btn" onclick="commander()">Je personnalise mon bijou</button>
+  </div>
+  <footer>© 2025 SF Jewelry Brand</footer>
+
+  <script>
+    let base = 2;
+    let colorPrice = 1;
+    let maxColors = 4;
+    let selectedColors = [];
+
+    function toggleColor(el, color) {
+      const index = selectedColors.indexOf(color);
+      if (index > -1) {
+        selectedColors.splice(index, 1);
+        el.classList.remove('selected');
+      } else {
+        if (selectedColors.length >= maxColors) {
+          alert("Tu peux choisir jusqu'à 4 couleurs de perles.");
+          return;
+        }
+        selectedColors.push(color);
+        el.classList.add('selected');
+      }
+      updateTotal();
+    }
+
+    function updateTotal() {
+      const total = base + (selectedColors.length * colorPrice);
+      document.getElementById("total").textContent = "Total : " + total.toFixed(2) + " €";
+    }
+
+    function commander() {
+      if (selectedColors.length === 0) {
+        alert("Choisis au moins une couleur.");
+        return;
+      }
+      let msg = "Bonjour,%0D%0AJe souhaite commander un bijou en perles avec les couleurs suivantes :%0D%0A";
+      selectedColors.forEach(c => msg += "- " + c + "%0D%0A");
+      msg += "%0D%0ATotal: " + (base + selectedColors.length * colorPrice).toFixed(2) + " €%0D%0AMerci !";
+      window.location.href = `mailto:sfjewelry@gmail.com?subject=Commande&body=${msg}`;
+    }
+  </script>
+</body>
+</html>

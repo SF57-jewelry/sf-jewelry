@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Détails – Collier Personnalisé</title>
+  <style>
+    body { background: #fff8ec; font-family: 'Segoe UI', sans-serif; margin: 0; text-align: center; }
+    header, footer { background: #1a1a1a; color: #fff; padding: 20px; }
+    .container { max-width: 900px; margin: auto; padding: 20px; background: #ffffff; border-radius: 12px; box-shadow: 0 0 15px rgba(0,0,0,0.1); border: 1px solid #c3a267; }
+    .back { text-decoration: none; color: #c3a267; font-weight: bold; display: inline-block; margin-bottom: 15px; }
+    h2 { font-size: 26px; color: #b08c2c; margin: 10px 0; }
+    .badge { background: #c3a267; color: white; display: inline-block; padding: 5px 15px; border-radius: 25px; font-size: 14px; margin-bottom: 10px; }
+    .description { margin-top: 10px; color: #333; font-size: 16px; line-height: 1.6; }
+    .bullets { text-align: left; display: inline-block; margin: 20px auto; font-size: 16px; color: #333; }
+    .bullets p::before 	{color: #4CAF50; }
+    .zone { position: relative; width: 500px; height: 500px; margin: 30px auto 20px auto; background: url('collier.png') center/contain no-repeat; border: 2px solid #c3a267; border-radius: 12px; overflow: hidden; }
+    .charm { position: absolute; width: 60px; height: 60px; cursor: grab; }
+    .charms-select { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 30px 0; }
+    .charms-select img { width: 60px; height: 60px; border: 2px solid transparent; border-radius: 10px; cursor: pointer; transition: transform 0.2s ease; }
+    .charms-select img:hover { border-color: #c3a267; transform: scale(1.1); }
+    .price { font-size: 22px; color: #b08c2c; font-weight: bold; margin: 15px 0; }
+    .btn { background: #c3a267; color: white; padding: 15px 30px; border: none; border-radius: 30px; font-size: 18px; cursor: pointer; transition: background 0.3s ease; }
+    .btn:hover { background: #a5864e; }
+    .avis-container { margin-top: 50px; text-align: left; background: #f9f3e8; padding: 20px; border-radius: 12px; border: 1px solid #c3a267; }
+    .avis-container h3 { margin-top: 0; color: #b08c2c; }
+    #avisForm { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+    #avisForm input, #avisForm textarea { padding: 10px; border-radius: 8px; border: 1px solid #ccc; font-size: 14px; }
+    #avisForm button { align-self: flex-start; padding: 10px 20px; background: #c3a267; color: white; border: none; border-radius: 20px; cursor: pointer; }
+    #avisForm button:hover { background: #a5864e; }
+    #listeAvis { border-top: 1px solid #ccc; padding-top: 15px; }
+    .avis-item { margin-bottom: 15px; }
+    .avis-item strong { color: #c3a267; }
+  </style>
+</head>
+<body>
+  <header><h1>SF Jewelry Brand</h1><p>Collier personnalisable</p></header>
+  <div class="container">
+    <a href="bijoux.html" class="back">&larr; Retour aux bijoux</a>
+
+    <span class="badge">✨ Nouveauté – Fait main ✨</span>
+    <h2>✨ Collier tendance personnalisable – Charms au choix ! ✨</h2>
+
+    <p class="description">
+      Ce collier élégant est parfait pour apporter une touche unique à votre tenue. Fabriqué en acier inoxydable doré, il résiste à l'eau et au temps. Choisissez jusqu'à 5 charms pour raconter votre propre histoire.
+    </p>
+	<div class="zone" id="zoneCollier"></div>
+    <div class="charms-select">
+      <img src="charm1.png" onclick="addCharm(this.src)">
+      <img src="charm2.png" onclick="addCharm(this.src)">
+      <img src="charm3.png" onclick="addCharm(this.src)">
+      <img src="charm4.png" onclick="addCharm(this.src)">
+      <img src="charm5.png" onclick="addCharm(this.src)">
+      <img src="charm6.png" onclick="addCharm(this.src)">
+      <img src="charm7.png" onclick="addCharm(this.src)">
+      <img src="charm8.png" onclick="addCharm(this.src)">
+      <img src="charm9.png" onclick="addCharm(this.src)">
+      <img src="charm10.png" onclick="addCharm(this.src)">
+    </div>
+    <div class="price" id="total">Total : 5,00 €</div>
+    <button class="btn" onclick="commander()">Je personnalise mon collier</button>
+
+    <div class="avis-container">
+      <h3>Laisse ton avis 💬</h3>
+      <form id="avisForm">
+        <input type="text" id="nom" placeholder="Ton prénom" required>
+        <textarea id="message" placeholder="Ton avis..." required></textarea>
+        <button type="submit">Envoyer</button>
+      </form>
+      <div id="listeAvis"></div>
+    </div>
+  </div>
+  <footer>© 2025 SF Jewelry Brand</footer>
+
+  <script>
+    let count = 0, base = 5, charmP = 2, maxC = 5;
+
+    function addCharm(src){
+      if(count >= maxC){ alert("Max 5 charms."); return; }
+
+      const z = document.getElementById("zoneCollier");
+      const c = document.createElement("img");
+      c.src = src;
+      c.className = "charm";
+      c.style.left = (z.clientWidth/2 - 30) + "px";
+      c.style.top = (z.clientHeight/2 - 30) + "px";
+      c.ondblclick = ()=>{ z.removeChild(c); count--; update(); };
+      makeDrag(c, z);
+      z.appendChild(c);
+      count++; update();
+    }
+
+    function makeDrag(el, cont){
+      el.onmousedown = down;
+      function down(e){
+        e.preventDefault(); const rect = cont.getBoundingClientRect();
+        const ox = e.clientX - el.offsetLeft - rect.left;
+        const oy = e.clientY - el.offsetTop - rect.top;
+        document.onmousemove = drag;
+        document.onmouseup = ()=>document.onmousemove = null;
+        function drag(ev){
+          let x = ev.clientX - rect.left - ox;
+          let y = ev.clientY - rect.top - oy;
+          x = Math.max(0, Math.min(x, cont.clientWidth-el.clientWidth));
+          y = Math.max(0, Math.min(y, cont.clientHeight-el.clientHeight));
+          el.style.left = x+"px"; el.style.top = y+"px";
+        }
+      }
+    }
+
+    function update(){
+      document.getElementById("total").textContent = "Total : " + (base+count*charmP).toFixed(2)+" €";
+    }
+
+    function commander(){
+      if(count===0){ alert("Ajoutez un charm."); return; }
+      const charms = Array.from(document.querySelectorAll(".zone img")).map(i=>i.src.split('/').pop());
+      let msg = "Bonjour,%0D%0AJe commande un collier avec :%0D%0A";
+      charms.forEach(c=>msg += "- "+c+"%0D%0A");
+      msg += "%0D%0ATotal: "+ (base+count*charmP).toFixed(2)+" € %0D%0AMerci !";
+      window.location.href = `mailto:sfjewelry@gmail.com?subject=Commande&body=${msg}`;
+    }
+
+    // Gestion des avis utilisateurs
+    const avisForm = document.getElementById("avisForm");
+    const listeAvis = document.getElementById("listeAvis");
+    let avisData = JSON.parse(localStorage.getItem("avisSF")) || [];
+    afficherAvis();
+
+    avisForm.addEventListener("submit", function(e){
+      e.preventDefault();
+      const nom = document.getElementById("nom").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      if(nom && message){
+        avisData.push({ nom, message });
+        localStorage.setItem("avisSF", JSON.stringify(avisData));
+        afficherAvis();
+        avisForm.reset();
+      }
+    });
+
+    function afficherAvis(){
+      listeAvis.innerHTML = "";
+      avisData.slice().reverse().forEach(a => {
+        const div = document.createElement("div");
+        div.className = "avis-item";
+        div.innerHTML = `<strong>${a.nom}</strong> : ${a.message}`;
+        listeAvis.appendChild(div);
+      });
+    }
+  </script>
+</body>
+</html>
